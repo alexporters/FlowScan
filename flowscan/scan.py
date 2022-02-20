@@ -1,6 +1,7 @@
 from pathlib import Path
 import re
 from typing import Dict, List, Set, Tuple
+from .patterns import DEFAULT_EXTS, SKIP_DIRS
 
 IMPORT_PATTERNS = [
     re.compile(r"^\s*import\s+([\w\./\-_'\"]+)", re.IGNORECASE),
@@ -18,10 +19,12 @@ def find_references(content: str) -> List[str]:
                 refs.append(m.group(1))
     return refs
 
-def scan_dir(root: Path, exts: Tuple[str, ...] = (".py", ".ts", ".js", ".tsx", ".rs", ".go")) -> Dict[Path, Set[str]]:
+def scan_dir(root: Path, exts: Tuple[str, ...] = DEFAULT_EXTS) -> Dict[Path, Set[str]]:
     graph: Dict[Path, Set[str]] = {}
     for p in root.rglob("*"):
-        if p.is_file() and p.suffix in exts and ".git" not in p.parts:
+        if any(part in SKIP_DIRS for part in p.parts):
+            continue
+        if p.is_file() and p.suffix in exts:
             try:
                 content = p.read_text(errors="ignore")
             except Exception:
