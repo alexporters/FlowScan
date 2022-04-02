@@ -1,7 +1,9 @@
 AGENTS.md
 dist
+coverage
 .pytest_cache
 __pycache__
+tmp
 *.pyc
 .DS_Store
 build
