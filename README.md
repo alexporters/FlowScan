@@ -22,3 +22,10 @@ Planned
 License
 MIT (to be added later)
 
+
+Usage
+-----
+
+- Run `python -m flowscan.cli .` for a summary
+- Add `--dot` to print Graphviz
+
