@@ -9,6 +9,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(prog="flowscan", description="Quick code flow mapper")
     ap.add_argument("path", nargs="?", default=".")
     ap.add_argument("--dot", dest="dot", action="store_true", help="print Graphviz dot")
+    ap.add_argument("--ext", action="append", help="extra file extension(s)")
     args = ap.parse_args()
 
     root = Path(args.path).resolve()
