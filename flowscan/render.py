@@ -8,7 +8,7 @@ def summary(graph: Dict[Path, Set[str]]) -> str:
     lines = [
         f"Files scanned: {files}",
         f"Edges found: {edges}",
-        "Top talkers:",
+        "Top talkers (by outgoing refs):",
     ]
     for k, v in tops:
         lines.append(f"- {k} -> {len(v)} refs")
