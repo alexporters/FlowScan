@@ -11,6 +11,7 @@ IMPORT_PATTERNS = [
 ]
 
 def find_references(content: str) -> List[str]:
+    # NOTE: simple heuristic-based pass; keep fast and readable
     refs: List[str] = []
     for line in content.splitlines():
         for pat in IMPORT_PATTERNS:
