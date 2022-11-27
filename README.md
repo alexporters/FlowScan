@@ -29,3 +29,9 @@ Usage
 - Run `python -m flowscan.cli .` for a summary
 - Add `--dot` to print Graphviz
 
+
+Roadmap
+-------
+- Validate on a few public repos
+- Add `--max-files` limit for quick scans
+- Emit JSON summary for scripting
