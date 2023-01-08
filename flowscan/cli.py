@@ -13,7 +13,8 @@ def main() -> int:
     args = ap.parse_args()
 
     root = Path(args.path).resolve()
-    g = scan_dir(root)
+    extra = tuple(args.ext) if args.ext else tuple()
+    g = scan_dir(root, exts=(*(extra or ())))
     if args.dot:
         print(to_dot(g))
     else:
