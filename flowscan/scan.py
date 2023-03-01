@@ -25,7 +25,7 @@ def scan_dir(root: Path, exts: Tuple[str, ...] = DEFAULT_EXTS) -> Dict[Path, Set
     for p in root.rglob("*"):
         if any(part in SKIP_DIRS for part in p.parts):
             continue
-        if p.is_file() and p.suffix in exts:
+        if p.is_file() and (p.suffix in exts or (not exts)):
             try:
                 content = p.read_text(errors="ignore")
             except Exception:
