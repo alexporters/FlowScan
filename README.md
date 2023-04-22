@@ -35,3 +35,7 @@ Roadmap
 - Validate on a few public repos
 - Add `--max-files` limit for quick scans
 - Emit JSON summary for scripting
+
+Install
+-------
+- Clone the repo and run it directly; packaging later
